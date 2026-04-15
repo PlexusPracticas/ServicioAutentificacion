@@ -39,8 +39,7 @@ public class AutenticacionController {
         }
 
         @PostMapping("/decrypt")
-        public ResponseEntity<DecryptResponse> decrypt(
-                @RequestBody TokenRequest request) {
+        public ResponseEntity<DecryptResponse> decrypt(@RequestBody TokenRequest request) {
             return ResponseEntity.ok(authService.decrypt(request.getToken()));
         }
 

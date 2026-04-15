@@ -44,16 +44,12 @@ public class AuthServiceImpl implements AuthService{
 
     @Override
     public String getToken(AuthRequest request) {
-        return repository.findByUserAndPassword(request.getUser(),request.getPassword()
-                ).map(AuthToken::getToken)
-                .orElseThrow(() ->
-                        new RuntimeException("Token no encontrado"));
+        return repository.findByUserAndPassword(request.getUser(),request.getPassword()).map(AuthToken::getToken)
+                .orElseThrow(() -> new RuntimeException("Token no encontrado"));
     }
 
-    //POST
     @Override
     public DecryptResponse decrypt(String token) {
-
         AuthToken authToken = repository.findByToken(token).orElseThrow(() -> new RuntimeException("Token inválido"));
 
         DecryptResponse response = new DecryptResponse();

@@ -32,19 +32,16 @@ class AuthServiceImplTest {
         request.setUser("Adrian");
         request.setPassword("1234");
 
-        when(repository.save(any(AuthToken.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
+        when(repository.save(any(AuthToken.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         String token = authService.insert(request);
 
         assertNotNull(token);
         assertFalse(token.isEmpty());
-
     }
 
     @Test
     void getTokenOk() {
-
         AuthRequest request = new AuthRequest();
         request.setUser("Adrian");
         request.setPassword("1234");
@@ -52,8 +49,7 @@ class AuthServiceImplTest {
         AuthToken authToken = new AuthToken();
         authToken.setToken("token-abc");
 
-        when(repository.findByUserAndPassword("Adrian", "1234"))
-                .thenReturn(Optional.of(authToken));
+        when(repository.findByUserAndPassword("Adrian", "1234")).thenReturn(Optional.of(authToken));
 
         String token = authService.getToken(request);
 
@@ -63,32 +59,25 @@ class AuthServiceImplTest {
 
     @Test
     void getTokenError() {
-
         AuthRequest request = new AuthRequest();
         request.setUser("Adrian");
         request.setPassword("1234");
 
-        when(repository.findByUserAndPassword(anyString(), anyString()))
-                .thenReturn(Optional.empty());
+        when(repository.findByUserAndPassword(anyString(), anyString())).thenReturn(Optional.empty());
 
-        RuntimeException exception = assertThrows(
-                RuntimeException.class,
-                () -> authService.getToken(request)
-        );
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> authService.getToken(request));
 
         assertEquals("Token no encontrado", exception.getMessage());
     }
 
     @Test
     void decryptOk() {
-
         AuthToken authToken = new AuthToken();
         authToken.setUser("Adrian");
         authToken.setPassword("1234");
         authToken.setFechaAltaToken(LocalDateTime.now());
 
-        when(repository.findByToken("token-abc"))
-                .thenReturn(Optional.of(authToken));
+        when(repository.findByToken("token-abc")).thenReturn(Optional.of(authToken));
 
         DecryptResponse response = authService.decrypt("token-abc");
 
@@ -98,14 +87,9 @@ class AuthServiceImplTest {
 
     @Test
     void decryptError() {
+        when(repository.findByToken(anyString())).thenReturn(Optional.empty());
 
-        when(repository.findByToken(anyString()))
-                .thenReturn(Optional.empty());
-
-        RuntimeException exception = assertThrows(
-                RuntimeException.class,
-                () -> authService.decrypt("token-invalido")
-        );
+        RuntimeException exception = assertThrows(RuntimeException.class,() -> authService.decrypt("token-invalido"));
 
         assertEquals("Token inválido", exception.getMessage());
     }

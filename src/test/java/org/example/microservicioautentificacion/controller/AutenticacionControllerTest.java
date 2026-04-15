@@ -41,12 +41,9 @@ class AutenticacionControllerTest {
     void insert() throws Exception {
         AuthRequest request = new AuthRequest("Adrian", "1234");
 
-        when(authService.insert(any(AuthRequest.class)))
-                .thenReturn("token-123");
+        when(authService.insert(any(AuthRequest.class))).thenReturn("token-123");
 
-        mockMvc.perform(put("/auth/insert")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+        mockMvc.perform(put("/auth/insert").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(content().string("token-123"));
     }
@@ -55,12 +52,9 @@ class AutenticacionControllerTest {
     void getToken() throws Exception {
         AuthRequest request = new AuthRequest("Adrian", "1234");
 
-        when(authService.getToken(any(AuthRequest.class)))
-                .thenReturn("token-abc");
+        when(authService.getToken(any(AuthRequest.class))).thenReturn("token-abc");
 
-        mockMvc.perform(post("/auth/token")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+        mockMvc.perform(post("/auth/token").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(content().string("token-abc"));
     }
@@ -70,15 +64,11 @@ class AutenticacionControllerTest {
         TokenRequest request = new TokenRequest();
         request.setToken("token-abc");
 
-        DecryptResponse response =
-                new DecryptResponse("Adrian", "1234");
+        DecryptResponse response = new DecryptResponse("Adrian", "1234");
 
-        when(authService.decrypt(anyString()))
-                .thenReturn(response);
+        when(authService.decrypt(anyString())).thenReturn(response);
 
-        mockMvc.perform(post("/auth/decrypt")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+        mockMvc.perform(post("/auth/decrypt").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user").value("Adrian"))
                 .andExpect(jsonPath("$.password").value("1234"));
