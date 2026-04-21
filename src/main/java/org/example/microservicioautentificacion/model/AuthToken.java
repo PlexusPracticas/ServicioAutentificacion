@@ -9,7 +9,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
 @Getter
 @Setter
-@Document(collection = "auth_tokens")
+@Document(collection = "auth_token")
 public class AuthToken {
 
     @Id
