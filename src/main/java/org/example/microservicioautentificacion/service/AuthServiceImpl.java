@@ -48,15 +48,29 @@ public class AuthServiceImpl implements AuthService{
                 .orElseThrow(() -> new RuntimeException("Token no encontrado"));
     }
 
+
     @Override
     public DecryptResponse decrypt(String token) {
-        AuthToken authToken = repository.findByToken(token).orElseThrow(() -> new RuntimeException("Token inválido"));
+
+
+        System.out.println("TOKEN EN AUTH >>> [" + token + "]");
+
+        if (token == null || token.isBlank()) {
+            throw new RuntimeException("Token no recibido");
+        }
+
+        token = token.trim();
+
+        AuthToken authToken = repository.findByToken(token)
+                .orElseThrow(() -> new RuntimeException("Token inválido"));
 
         DecryptResponse response = new DecryptResponse();
         response.setUser(authToken.getUser());
         response.setPassword(authToken.getPassword());
 
         return response;
+
     }
+
 
 }
